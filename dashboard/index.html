@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">TOKEN RADAR · MODEL RADAR-2</p>
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede" id="lede">Loading the sealed snapshot…</p>
+    <p class="note">Every protocol below <strong>records no token</strong> in the snapshot. That is DefiLlama&rsquo;s record, not proof it has none. Implied value is this radar&rsquo;s own claim, never a promise that a token will launch.</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-tab="board" class="active">Board</button>
+    <button type="button" data-tab="live">Live tokens</button>
+    <button type="button" data-tab="method">How the value is built</button>
+  </nav>
+  <section id="tab-board">
+    <div class="controls" id="controls">
+      <label>Search <input id="q" type="search" placeholder="Protocol name or slug" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+      <label>Min TVL <select id="minTvl">
+        <option value="0">Any TVL</option>
+        <option value="50000000">$50M and up</option>
+        <option value="100000000">$100M and up</option>
+        <option value="500000000">$500M and up</option>
+      </select></label>
+      <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+      <label>Sort <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Age (oldest first)</option>
+        <option value="name">Name A–Z</option>
+      </select></label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <section id="detail" class="detail" aria-live="polite">
+      <p class="empty">Select a protocol on the board to see its value breakdown and farm plan.</p>
+    </section>
+  </section>
+  <section id="tab-live" hidden>
+    <h2>Live tokens, for comparison</h2>
+    <p>These protocols already trade. The board never mixes them into the ranking: it shows the market&rsquo;s own value, market cap, so you can see what the model is calibrated against.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d</th></tr></thead>
+      <tbody id="liveRows"></tbody>
+    </table></div>
+  </section>
+  <section id="tab-method" hidden>
+    <h2>How the value is built</h2>
+    <div id="method"></div>
+  </section>
+</main>
+<footer class="wrap"><p id="foot"></p></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
