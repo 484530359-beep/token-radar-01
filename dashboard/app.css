@@ -21,6 +21,19 @@ input:focus,select:focus,button:focus{outline:2px solid var(--amber);outline-off
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+thead th[data-sort]{cursor:pointer}
+thead th[data-sort]:hover{color:var(--text)}
+thead th.sorted{color:var(--amber)}
+thead th.sorted::after{content:" ▾"}
+thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+.hint{color:var(--muted);font-size:13px;margin:0 0 6px}
+.reset{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer;align-self:end}
+.reset:hover{border-color:var(--amber)}
+.more{padding:12px;text-align:center}
+.more button{background:var(--panel2);color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:8px 18px;font:inherit;cursor:pointer}
+.more button:hover{background:#1d2f4d}
+.pill.warn{background:#3a2c10;color:var(--amber)}
+.risk{background:#1d2f4d;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text)}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:#16263f}
 tbody tr.sel{background:#1a2c49}

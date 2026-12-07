@@ -9,7 +9,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <p class="eyebrow">TOKEN RADAR · MODEL RADAR-2</p>
+    <p class="eyebrow">TOKEN RADAR · MODEL RADAR-3</p>
     <h1>Which pre-token protocol is worth farming next?</h1>
     <p class="lede" id="lede">Loading the sealed snapshot…</p>
     <p class="note">Every protocol below <strong>records no token</strong> in the snapshot. That is DefiLlama&rsquo;s record, not proof it has none. Implied value is this radar&rsquo;s own claim, never a promise that a token will launch.</p>
@@ -39,17 +39,22 @@
         <option value="growth">7-day growth</option>
         <option value="age">Age (oldest first)</option>
         <option value="name">Name A–Z</option>
+        <option value="multiple">Category multiple</option>
       </select></label>
+      <button type="button" id="reset" class="reset">Reset filters</button>
     </div>
     <p class="count" id="count"></p>
+    <p class="hint">Click a column heading to sort by it. Click any row for its value breakdown and farm plan.</p>
     <div class="tablewrap">
       <table id="board">
         <thead><tr>
-          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
-          <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th><th></th>
+          <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th><th>Chains</th>
+          <th class="num" data-sort="tvl">TVL</th><th class="num" data-sort="growth">7d</th>
+          <th class="num" data-sort="multiple">Multiple</th><th class="num" data-sort="implied">Implied value</th><th></th>
         </tr></thead>
         <tbody id="rows"></tbody>
       </table>
+      <div class="more"><button type="button" id="more">Show more</button></div>
     </div>
     <section id="detail" class="detail" aria-live="polite">
       <p class="empty">Select a protocol on the board to see its value breakdown and farm plan.</p>
